@@ -23,12 +23,6 @@ I'm interested in understanding how software works beyond individual features â€
 - ğŸ¨ Interested in UI/UX, frontend architecture and thoughtful interfaces.
 - âœï¸ Sharing technical learnings and development experiences on [Medium](https://medium.com/@hija-happy).
 
-## Tech Stack
-
-<!-- STACK:START -->
-<img src=".github/assets/top-stacks.svg" alt="Top 5 Tech Stacks" />
-<!-- STACK:END -->
-
 **Frontend Development**
 
 <p>
@@ -94,7 +88,11 @@ I'm interested in understanding how software works beyond individual features â€
 - Cloud Architecture & Azure
 - Performance Engineering
 - AI-assisted Software Development
+## Tech Stack
 
+<!-- STACK:START -->
+<img src=".github/assets/top-stacks.svg" alt="Top 5 Tech Stacks" />
+<!-- STACK:END -->
 ## Let's Connect
 
 <div align="center">
