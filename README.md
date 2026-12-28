@@ -93,6 +93,7 @@ I'm interested in understanding how software works beyond individual features â€
 <!-- STACK:START -->
 <img src=".github/assets/top-stacks.svg" alt="Top 5 Tech Stacks" />
 <!-- STACK:END -->
+
 ## Let's Connect
 
 <div align="center">
