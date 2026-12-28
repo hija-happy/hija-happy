@@ -25,6 +25,9 @@ I'm interested in understanding how software works beyond individual features â€
 
 ## Tech Stack
 
+<!-- STACK:START -->
+<!-- STACK:END -->
+
 **Frontend Development**
 
 <p>
