@@ -12,12 +12,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from html import escape
 from pathlib import Path
 from typing import Any
 
 API_BASE = "https://api.github.com"
 START_MARKER = "<!-- STACK:START -->"
 END_MARKER = "<!-- STACK:END -->"
+CHART_PATH = Path(".github/assets/top-stacks.svg")
 TOP_N = 5
 MAX_FILES_PER_KIND = 20
 
@@ -342,28 +344,71 @@ def scan_repo_stacks(client: GitHubClient, repo: dict[str, Any]) -> set[str]:
     return stacks
 
 
-def encode_badge_label(name: str) -> str:
-    escaped = name.replace("-", "--").replace("_", "__").replace(" ", "_")
-    return urllib.parse.quote(escaped, safe=".")
+def render_chart_svg(top_items: list[tuple[str, int]], total_repos: int) -> str:
+    """Render a clean horizontal bar chart SVG for the top tech stacks."""
+    width = 680
+    pad_x = 28
+    pad_top = 24
+    header_h = 44
+    row_h = 42
+    pad_bottom = 22
+    height = pad_top + header_h + len(top_items) * row_h + pad_bottom
+
+    label_x = pad_x
+    bar_x = 200
+    value_w = 112
+    bar_w = width - bar_x - pad_x - value_w
+    bar_h = 14
+    max_count = max(count for _, count in top_items) or 1
+
+    rows: list[str] = []
+    for idx, (name, count) in enumerate(top_items):
+        y = pad_top + header_h + idx * row_h
+        color, _, _ = BADGE_STYLES.get(name, ("A78BFA", "", "white"))
+        bar_color = f"#{color}"
+        if color.upper() in {"000000", "010101", "17202C", "20232A", "2D3748", "323330"}:
+            bar_color = "#A78BFA"
+
+        fill_w = max(8, round((count / max_count) * bar_w))
+        pct = round((count / total_repos) * 100) if total_repos > 0 else 0
+        repo_word = "repo" if count == 1 else "repos"
+        safe_name = escape(name)
+
+        rows.append(
+            f"""  <g>
+    <text x="{label_x}" y="{y + 12}" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">{safe_name}</text>
+    <rect x="{bar_x}" y="{y + 1}" width="{bar_w}" height="{bar_h}" rx="7" fill="#21262D" />
+    <rect x="{bar_x}" y="{y + 1}" width="{fill_w}" height="{bar_h}" rx="7" fill="{bar_color}" />
+    <text x="{width - pad_x}" y="{y + 12}" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">{count} {repo_word} ({pct}%)</text>
+  </g>"""
+        )
+
+    rows_svg = "\n".join(rows)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Top 5 Tech Stacks">
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="#0D1117" stroke="#30363D" />
+  <text x="{pad_x}" y="{pad_top + 16}" fill="#E6EDF3" font-size="16" font-weight="700" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">Top {len(top_items)} Tech Stacks</text>
+  <text x="{width - pad_x}" y="{pad_top + 16}" text-anchor="end" fill="#8B949E" font-size="12" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">{total_repos} {"repo" if total_repos == 1 else "repos"} scanned</text>
+  <line x1="{pad_x}" y1="{pad_top + 30}" x2="{width - pad_x}" y2="{pad_top + 30}" stroke="#21262D" stroke-width="1" />
+{rows_svg}
+</svg>
+"""
 
 
-def build_badge_html(name: str) -> str:
-    color, logo, logo_color = BADGE_STYLES.get(name, ("4B5563", "", "white"))
-    label = encode_badge_label(name)
-    params = f"style=for-the-badge&logoColor={logo_color}"
-    if logo:
-        params = f"style=for-the-badge&logo={urllib.parse.quote(logo, safe='')}&logoColor={logo_color}"
-    url = f"https://img.shields.io/badge/{label}-{color}?{params}"
-    alt = name.replace('"', "&quot;")
-    return f'  <img src="{url}" alt="{alt}" />'
+def write_chart(chart_path: Path, top_items: list[tuple[str, int]], total_repos: int) -> bool:
+    svg = render_chart_svg(top_items, total_repos)
+    if chart_path.exists() and chart_path.read_text(encoding="utf-8") == svg:
+        return False
+    chart_path.parent.mkdir(parents=True, exist_ok=True)
+    chart_path.write_text(svg, encoding="utf-8")
+    return True
 
 
-def render_stack_block(top_stacks: list[str], newline: str) -> str:
-    badges = [build_badge_html(name) for name in top_stacks]
-    return newline.join(["<p>", *badges, "</p>"])
+def render_stack_block(chart_path: Path) -> str:
+    rel_src = chart_path.as_posix()
+    return f'<img src="{rel_src}" alt="Top 5 Tech Stacks" />'
 
 
-def update_readme(readme_path: Path, top_stacks: list[str]) -> bool:
+def update_readme(readme_path: Path, chart_path: Path) -> bool:
     raw = readme_path.read_bytes()
     newline = "\r\n" if b"\r\n" in raw else "\n"
     content = raw.decode("utf-8")
@@ -377,7 +422,7 @@ def update_readme(readme_path: Path, top_stacks: list[str]) -> bool:
 
     before = content[: start_idx + len(START_MARKER)]
     after = content[end_idx:]
-    block = render_stack_block(top_stacks, newline)
+    block = render_stack_block(chart_path)
     updated = f"{before}{newline}{block}{newline}{after}"
 
     if updated == content:
@@ -438,14 +483,16 @@ def main() -> int:
         return 0
 
     ranked = sorted(counter.items(), key=lambda item: (-item[1], item[0].lower()))
-    top_stacks = [name for name, _ in ranked[:TOP_N]]
-    print("Top stacks:", ", ".join(f"{name} ({count})" for name, count in ranked[:TOP_N]))
+    top_items = ranked[:TOP_N]
+    print("Top stacks:", ", ".join(f"{name} ({count})" for name, count in top_items))
 
-    changed = update_readme(readme_path, top_stacks)
-    if changed:
-        print("README.md updated.")
+    chart_path = Path(os.environ.get("CHART_PATH", str(CHART_PATH)))
+    chart_changed = write_chart(chart_path, top_items, scanned)
+    readme_changed = update_readme(readme_path, chart_path)
+    if chart_changed or readme_changed:
+        print("Updated top stacks chart and/or README.md.")
     else:
-        print("README.md already up to date.")
+        print("Chart and README.md already up to date.")
     return 0
 
 

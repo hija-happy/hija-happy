@@ -29,14 +29,14 @@ jobs:
           STACK_TOKEN: ${{ secrets.STACK_TOKEN }}
         run: python .github/scripts/update_stack.py
 
-      - name: Commit README if changed
+      - name: Commit chart and README if changed
         run: |
-          if git diff --quiet README.md; then
-            echo "README.md unchanged; nothing to commit."
+          if [ -z "$(git status --porcelain README.md .github/assets/top-stacks.svg)" ]; then
+            echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "chore: update top 5 tech stacks"
+          git add README.md .github/assets/top-stacks.svg
+          git commit -m "chore: update top 5 tech stacks graph"
           git push
