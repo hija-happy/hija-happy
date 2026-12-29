@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img" aria-label="Top 5 Tech Stacks">
   <rect x="0.5" y="0.5" width="679" height="299" rx="12" fill="#0D1117" stroke="#30363D" />
   <text x="28" y="40" fill="#E6EDF3" font-size="16" font-weight="700" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">Top 5 Tech Stacks</text>
-  <text x="652" y="40" text-anchor="end" fill="#8B949E" font-size="12" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">37 repos scanned</text>
+  <text x="652" y="40" text-anchor="end" fill="#8B949E" font-size="12" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">38 repos scanned</text>
   <line x1="28" y1="54" x2="652" y2="54" stroke="#21262D" stroke-width="1" />
   <g>
     <text x="28" y="80" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">HTML</text>
     <rect x="200" y="69" width="340" height="14" rx="7" fill="#21262D" />
     <rect x="200" y="69" width="340" height="14" rx="7" fill="#E34F26" />
-    <text x="652" y="80" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">25 repos (68%)</text>
+    <text x="652" y="80" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">25 repos (66%)</text>
   </g>
   <g>
     <text x="28" y="122" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">JavaScript</text>
     <rect x="200" y="111" width="340" height="14" rx="7" fill="#21262D" />
     <rect x="200" y="111" width="326" height="14" rx="7" fill="#A78BFA" />
-    <text x="652" y="122" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">24 repos (65%)</text>
+    <text x="652" y="122" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">24 repos (63%)</text>
   </g>
   <g>
     <text x="28" y="164" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">CSS</text>
     <rect x="200" y="153" width="340" height="14" rx="7" fill="#21262D" />
     <rect x="200" y="153" width="272" height="14" rx="7" fill="#1572B6" />
-    <text x="652" y="164" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">20 repos (54%)</text>
+    <text x="652" y="164" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">20 repos (53%)</text>
   </g>
   <g>
     <text x="28" y="206" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">React</text>
@@ -31,6 +31,6 @@
     <text x="28" y="248" fill="#E6EDF3" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">Vite</text>
     <rect x="200" y="237" width="340" height="14" rx="7" fill="#21262D" />
     <rect x="200" y="237" width="109" height="14" rx="7" fill="#646CFF" />
-    <text x="652" y="248" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">8 repos (22%)</text>
+    <text x="652" y="248" text-anchor="end" fill="#8B949E" font-size="12.5" font-weight="500" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif">8 repos (21%)</text>
   </g>
 </svg>
